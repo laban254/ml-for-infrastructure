@@ -4,7 +4,7 @@
 
 [![CI Status](https://github.com/laban254/ml-for-infrastructure/actions/workflows/ci.yml/badge.svg)](https://github.com/laban254/ml-for-infrastructure/actions/workflows/ci.yml)
 [![Python Version](https://img.shields.io/badge/Python-3.10+-blue)](https://www.python.org/)
-[![License](https://img.shields.io/badge/License-MIT-green)](#license)
+[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 [![Open in Colab](https://img.shields.io/badge/Open%20in-Colab-orange?logo=googlecolab)](https://colab.research.google.com/github/laban254/ml-for-infrastructure)
 
 ---
@@ -48,12 +48,14 @@ Charts built for post-mortems and incident reviews, not presentations.
 ## Automation & Tooling
 
 ### Data Fetching (`fetch_data.py`)
-One script to fetch sample data with MD5 checksum verification.
+Writes scikit-learn's bundled sample datasets (iris, digits, wine, breast_cancer) to `data/` as CSV and records a SHA-256 for each in `data/MANIFEST.json`. No network needed.
 ```bash
-python fetch_data.py --quick     # fetch small samples for fast iteration
-python fetch_data.py --full      # fetch complete datasets for training
-python fetch_data.py --verify    # verify data integrity against known hashes
+python fetch_data.py --quick     # 100-row random samples for fast iteration
+python fetch_data.py --full      # complete datasets
+python fetch_data.py --verify    # detect corrupted or edited files against the manifest
+python fetch_data.py --status    # show what is on disk
 ```
+The SRE notebooks generate their own synthetic telemetry and do not need this step.
 
 ### Execution Modes (`notebook_toggle.py`)
 Switch between fast and full runs from the CLI or inside a notebook.
@@ -101,4 +103,4 @@ Best place to start:
 
 ## License
 
-Distributed under the MIT license.
+Distributed under the MIT license. See [LICENSE](LICENSE).

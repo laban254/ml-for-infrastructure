@@ -24,10 +24,12 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install nbconvert ruff
+          pip install nbconvert pytest ruff==0.17.6
 
       - name: Lint helper scripts with Ruff
-        run: ruff check fetch_data.py notebook_toggle.py
+        run: |
+          ruff check fetch_data.py notebook_toggle.py
+          python -m pytest -q tests
 
       - name: Smoke-test core notebooks
         run: |
