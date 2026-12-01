@@ -1,0 +1,28 @@
+[project]
+name = "evidence-mcp"
+version = "0.1.0"
+description = "Typed incident evidence for LLM agents: an MCP server that never returns raw log text, plus an injection-aware RCA eval."
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=2"]
+llm = ["anthropic"]
+dev = ["pytest"]
+
+[project.scripts]
+evidence-mcp = "evidence_mcp.server:main"
+evidence-eval = "evidence_mcp.eval:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+evidence_mcp = ["SKILL.md"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
