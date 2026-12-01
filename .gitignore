@@ -65,3 +65,7 @@ Thumbs.db
 
 # AI Assistant rules (for Claude Code, etc.)
 .kilocode/
+
+# Tests
+.pytest_cache/
+.ruff_cache/
