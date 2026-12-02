@@ -1,0 +1,8 @@
+# Lint config for the helper scripts checked in CI (see .github/workflows/ci.yml).
+# Pinned to the classic error and pyflakes rules so a new Ruff release changing its
+# default rule set cannot turn CI red without a code change.
+target-version = "py310"
+line-length = 120
+
+[lint]
+select = ["E", "F"]
