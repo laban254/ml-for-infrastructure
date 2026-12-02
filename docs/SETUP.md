@@ -51,6 +51,9 @@ pip install -r requirements-deep.txt
 This adds TensorFlow, PyTorch, PySpark (needs a JDK on your PATH), MLflow, and the
 Hugging Face fine-tuning libraries (GPU recommended for `llm_finetuning`).
 
+> The deep stack needs **Python 3.11 or newer** (3.12 is what CI tests); the core
+> stack still works on 3.10. PySpark 4 needs Java 17+.
+
 ### 4. Verify Installation
 
 ```bash
