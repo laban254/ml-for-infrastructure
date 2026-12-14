@@ -7,6 +7,18 @@ on:
     branches: [main]
 
 jobs:
+  evidence-mcp:
+    name: Test evidence-mcp
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -e 'evidence-mcp[mcp,dev]' ruff==0.17.6
+      - run: ruff check evidence-mcp
+      - run: python -m pytest -q evidence-mcp
+
   smoke-test:
     name: Execute core notebooks
     runs-on: ubuntu-latest
